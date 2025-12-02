@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡️ Student Management System ⚡️</title>
+    <style>
+        /* Import a 'crazy' stylized font */
+        @import url('https://fonts.googleapis.com/css2?family=Monoton&family=Press+Start+2P&display=swap');
+
+        /* --- Global Styles & Body --- */
+        body {
+            font-family: 'Press Start 2P', cursive; /* Retro/Cyberpunk font */
+            background-color: #000033; /* Deep dark blue */
+            color: #00ff00; /* Neon green text */
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: backgroundShift 20s infinite alternate; /* Subtle background animation */
+        }
+
+        @keyframes backgroundShift {
+            0% { background-color: #000033; }
+            50% { background-color: #1a0033; }
+            100% { background-color: #003333; }
+        }
+
+        /* --- Main Container --- */
+        .container {
+            width: 90%;
+            max-width: 800px;
+            padding: 40px;
+            border: 5px dashed #ff00ff; /* Neon Pink dashed border */
+            box-shadow: 0 0 20px #ff00ff, 0 0 40px #00ffff; /* Pink and Cyan glow */
+            background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent background */
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- Header --- */
+        h1 {
+            font-family: 'Monoton', sans-serif; /* Extremely stylized font for the title */
+            color: #ff00ff; /* Neon Pink */
+            text-shadow: 0 0 5px #00ffff, 0 0 10px #ff00ff;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            letter-spacing: 5px;
+            animation: glitch 1.5s infinite; /* Glitch effect */
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); text-shadow: 0 0 5px #00ffff; }
+            20% { transform: translate(-3px, 3px); text-shadow: 2px -2px 0 #ff00ff; }
+            40% { transform: translate(3px, -3px); text-shadow: -2px 2px 0 #00ffff; }
+            60% { transform: translate(-5px, 0); text-shadow: 3px 0 0 #ff00ff; }
+            80% { transform: translate(5px, 0); text-shadow: -3px 0 0 #00ffff; }
+            100% { transform: translate(0); text-shadow: 0 0 5px #ff00ff; }
+        }
+
+        /* --- Menu List --- */
+        .menu-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-list li {
+            margin: 10px 0;
+            cursor: pointer;
+            transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+            border: 2px solid #00ffff; /* Cyan border */
+            padding: 15px;
+            background-color: rgba(30, 30, 0, 0.5); /* Darker internal background */
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+
+        .menu-list li a{
+         
+            text-decoration: none;
+        }
+
+        /* Alternating text colors for 'craziness' */
+        .menu-list li:nth-child(even) {
+            color: #ff00ff; /* Pink for even items */
+            border-color: #ff00ff;
+        }
+        .menu-list li:nth-child(odd) {
+            color: #00ffff; /* Cyan for odd items */
+            border-color: #00ffff;
+        }
+
+        /* Hover effect: lift, rotate, and intensify glow */
+        .menu-list li:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 0 10px #ffff00, 0 0 20px #ff00ff; /* Yellow and Pink intense glow */
+            background-color: rgba(50, 50, 0, 0.7);
+        }
+
+        /* Specific style for the 'Exit' option */
+        .menu-list li:last-child {
+            background-color: rgba(255, 0, 0, 0.3);
+            border-color: #ff0000;
+            color: #ff0000;
+            font-weight: bold;
+        }
+
+        .menu-list li:last-child:hover {
+            box-shadow: 0 0 20px #ff0000;
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        /* Footer/System Message */
+        .footer {
+            margin-top: 50px;
+            font-size: 0.7em;
+            color: #ffff00; /* Yellow */
+            text-shadow: 0 0 3px #ff6600; /* Orange shadow */
+            padding: 10px;
+            border-top: 1px solid #00ff00;
+            width: 100%;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>[ S T U D E N T _ M G T _ S Y S ]</h1>
+        <p>:: SELECT _ O P E R A T I O N ::</p>
+
+        <ul class="menu-list">
+            <li>
+                <span style="color: #ffff00;">01.</span><a href="Add">ADD STUDENT</a>
+            </li>
+            <li>
+                <span style="color: #ffff00;">02.</span><a href="View">VIEW ALL STUDENTS</a> 
+            </li>
+            <li>
+                <span style="color: #ffff00;">03.</span><a href="EnterMarks">ENTER MARKS</a> 
+            </li>
+            <li>
+                <span style="color: #ffff00;">04.</span><a href="Report">VIEW PERFORMANCE REPORT</a> 
+            </li>
+            <li>
+                <span style="color: #ffff00;">05.</span><a href="Top3">TOP 3 STUDENTS (AVG MARKS)</a> 
+            </li>
+            <li>
+                <span style="color: #ffff00;">06.</span><a href="Delete">DELETE STUDENT</a> 
+            </li>
+            <li 
+                <span style="color: #ff0000;">07.</span> E X I T _ S Y S T E M
+            </li>
+        </ul>
+
+        <div class="footer">
+            SYSTEM V1.4.2_BETA_GLITCH_MODE | &copy; 2025 ACCESS GRANTED
+        </div>
+    </div>
+
+</body>
+</html>

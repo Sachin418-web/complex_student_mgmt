@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Our Student Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Basic Reset and Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7f6; /* Light background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* CRITICAL: Ensures the body fills the viewport height */
+            padding: 20px;
+        }
+
+        /* --- Layout Container --- */
+        .welcome-container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            /* Using min-height to ensure content fits, but setting a base large height for desktop view */
+            min-height: 80vh; 
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- Info Panel (Left Side) --- */
+        .info-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); /* Deep Blue Gradient */
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .content {
+            padding: 20px 0;
+        }
+
+        .content h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .content p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .footer {
+            font-size: 0.8em;
+            opacity: 0.7;
+        }
+
+        /* --- Action Panel (Right Side - Login/Sign Up) --- */
+        .action-panel {
+            flex: 1;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .action-box {
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+        }
+
+        .action-box h3 {
+            font-size: 1.8em;
+            color: #1e3c72;
+            margin-bottom: 30px;
+        }
+
+        .login-signup-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .login-signup-card h4 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .login-signup-card p {
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            width: 100%; /* Full width buttons */
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background-color: #2a5298; /* Primary Button Color (Matches gradient) */
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1e3c72;
+        }
+
+        .btn-secondary {
+            background-color: #f0f0f0; /* Secondary Button Color */
+            color: #2a5298;
+            border: 1px solid #2a5298;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #e0e0e0;
+            margin: 30px 0;
+        }
+
+        .contact-support {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .contact-support a {
+            color: #2a5298;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* --- Mobile Responsiveness (For smaller screens) --- */
+        @media (max-width: 768px) {
+            body {
+                padding: 0; /* Remove body padding on mobile */
+            }
+            .welcome-container {
+                flex-direction: column;
+                height: auto;
+                min-height: 100vh; /* Ensure full height on mobile */
+                width: 100%;
+                border-radius: 0; /* Full width/height, no rounded corners needed */
+                box-shadow: none;
+            }
+
+            .info-panel {
+                padding: 30px 20px;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .content h2 {
+                font-size: 1.8em;
+            }
+
+            .content p {
+                font-size: 1em;
+            }
+
+            .action-panel {
+                padding: 30px 20px;
+            }
+
+            .action-box {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-container">
+        <!-- Left Section: Visual/Informational -->
+        <div class="info-panel">
+            <h1 class="logo">📚 EduTrack SMS</h1>
+            <div class="content">
+                <h2>Your Seamless Path to Academic Success.</h2>
+                <p>Access grades, attendance, course materials, and announcements all in one place. Your ultimate tool for managing your education journey.</p>
+            </div>
+            <footer class="footer">
+                © 2025 EduTrack Systems
+            </footer>
+        </div>
+
+        <!-- Right Section: Login/Sign Up Form Area -->
+        <div class="action-panel">
+            <div class="action-box">
+                <h3>Welcome! Please Select an Option</h3>
+
+                <!-- Login Section -->
+                <div class="login-signup-card login-card">
+                    <h4>Existing Users</h4>
+                    <p>Enter your credentials to access your personalized dashboard.</p>
+                    <!-- Link updated to login.html -->
+                    <a href="login" class="btn btn-primary">Log In</a>
+                </div>
+                
+                <hr> <!-- Separator -->
+
+                <!-- Sign Up Section -->
+                <div class="login-signup-card signup-card">
+                    <h4>New to Our System?</h4>
+                    <p>Create an account to get started with your student or faculty journey.</p>
+                    <!-- Link updated to signup.html -->
+                    <a href="signup" class="btn btn-secondary">Sign Up</a>
+                </div>
+
+                <div class="contact-support">
+                    <p>Need help? <a href="#">Contact Support</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

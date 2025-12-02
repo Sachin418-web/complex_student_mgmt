@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Sign Up - Create Account</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom gradient background to match the Welcome Page's 'info-panel' */
+        .bg-sms-gradient {
+            background-image: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+        /* Ensure the main container is centered and uses vertical space effectively */
+        .signup-card-container {
+            max-width: 90%; /* Responsive width on large screens */
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-100 flex flex-col justify-center items-center p-4">
+
+    <div class="w-full max-w-lg signup-card-container lg:max-w-4xl bg-white rounded-xl shadow-2xl overflow-hidden">
+        <div class="md:flex flex-row-reverse">
+            
+            <div class="md:w-1/2 bg-sms-gradient text-white p-8 md:p-12 flex flex-col justify-center items-center">
+                <h1 class="text-3xl font-bold mb-4">📚 EduTrack SMS</h1>
+                <p class="text-center text-gray-200">Start Your Journey Today! </p>
+                <p class="text-sm text-center mt-2 hidden md:block">Gain instant access to all academic resources and campus communication.</p>
+            </div>
+
+            <div class="md:w-1/2 p-8 md:p-12">
+                <h2 class="text-2xl font-semibold text-gray-700 text-center mb-6">Create Your Account</h2>
+                
+                <form action="/signup" method="POST">
+                    
+                    <div class="mb-4">
+                        <label for="name" class="block text-sm font-medium text-gray-600 mb-1">Full Name</label>
+                        <input type="text" id="name" name="name" required
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 transition duration-150"
+                               placeholder="John Doe">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="email" class="block text-sm font-medium text-gray-600 mb-1">Email Address</label>
+                        <input type="email" id="email" name="email" required
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 transition duration-150"
+                               placeholder="you@school.edu">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="role" class="block text-sm font-medium text-gray-600 mb-1">I am a:</label>
+                        <select id="role" name="role" required
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 transition duration-150">
+                            <option value="" disabled selected>Select Your Role</option>
+                            <option value="student">Student</option>
+                            <option value="faculty">Faculty / Staff</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="password" class="block text-sm font-medium text-gray-600 mb-1">Password</label>
+                        <input type="password" id="password" name="password" required
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 transition duration-150"
+                               placeholder="Must be at least 8 characters">
+                    </div>
+
+                    <div class="mb-6">
+                        <label for="confirm_password" class="block text-sm font-medium text-gray-600 mb-1">Confirm Password</label>
+                        <input type="password" id="confirm_password" name="cpass" required
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 transition duration-150"
+                               placeholder="Re-enter password">
+                    </div>
+                    
+                    <div>
+                        <button type="submit"
+                                class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-150">
+                            Sign Up
+                        </button>
+                    </div>
+                </form>
+
+                <p class="text-center text-sm text-gray-500 mt-6">
+                    Already have an account? 
+                    <a href="login" class="text-blue-600 hover:text-blue-800 font-medium transition duration-150">Log In</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS - Add Student</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'school-blue': '#1e40af',
+                        'school-green': '#10b981',
+                        'accent-yellow': '#facc15',
+                    },
+                    backgroundImage: {
+                        'school-bg': "url('https://images.unsplash.com/photo-1541339907198-e087566d3a68?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .bg-school-cover {
+            background-image: theme('backgroundImage.school-bg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="bg-school-cover min-h-screen">
+    <div class="min-h-screen bg-gray-900 bg-opacity-85 backdrop-blur-sm p-4 sm:p-8">
+        <header class="mb-8 border-b border-school-green pb-4">
+            <nav class="flex flex-wrap items-center justify-between mx-auto max-w-7xl">
+                <h1 class="text-3xl font-extrabold text-white tracking-wider">
+                    STUDENT MANAGEMENT SYSTEM
+                </h1>
+                <div class="mt-4 sm:mt-0 space-x-4 text-sm font-semibold text-gray-300">
+                    <a href="Add" class="text-school-green transition duration-200 border-b-2 border-school-green">ADD</a>
+                    <a href="View" class="hover:text-school-green transition duration-200">VIEW ALL</a>
+                    <a href="EnterMarks" class="hover:text-school-green transition duration-200">MARKS</a>
+                    <a href="Report" class="hover:text-school-green transition duration-200">PERFORMANCE REPORT</a>
+                    <a href="Top3" class="hover:text-school-green transition duration-200">TOP 3 STUDENTS</a>
+                    <a href="Delete" class="hover:text-school-green transition duration-200">DELETE DETAILS</a>
+                    <a href="welcome" class="hover:text-school-green transition duration-200 ">EXIT</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="max-w-4xl mx-auto p-6 bg-white bg-opacity-10 rounded-xl shadow-2xl border border-school-blue/50">
+            <h2 class="text-2xl font-bold text-white mb-6 border-b border-gray-500 pb-3">1. Add New Student</h2>
+
+            <form action="/Add" method="POST" class="space-y-6">
+                
+                  <div>
+                    <label for="studentId" class="block text-sm font-medium text-gray-300 mb-1">STUDENT ID</label>
+                    <input type="text" id="name" name="id" required
+                        class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-school-green focus:border-school-green transition duration-150">
+                </div>
+
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-300 mb-1">Full Name</label>
+                    <input type="text" id="name" name="name" required
+                        class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-school-green focus:border-school-green transition duration-150">
+                </div>
+
+                <div>
+                    <label for="address" class="block text-sm font-medium text-gray-300 mb-1">Address</label>
+                    <input type="text" id="address" name="address" required
+                        class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-school-green focus:border-school-green transition duration-150">
+                </div>
+
+                <div>
+                    <label for="Phone" class="block text-sm font-medium text-gray-300 mb-1">Phone</label>
+                     <input type="text" id="phone" name="Phone" required
+                        class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-school-green focus:border-school-green transition duration-150">
+                </div>
+                
+                <div>
+                    <label for="Email-id" class="block text-sm font-medium text-gray-300 mb-1">Email-Id</label>
+                     <input type="email" id="email" name="email" required
+                        class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-school-green focus:border-school-green transition duration-150">
+                </div>
+
+                <button type="submit"
+                    class="w-full py-3 px-4 bg-school-green text-white font-semibold rounded-lg shadow-md hover:bg-school-green/80 transition duration-300 ease-in-out transform hover:scale-[1.01] focus:outline-none focus:ring-4 focus:ring-school-green focus:ring-opacity-50">
+                    <i class="fas fa-user-plus mr-2"></i> Register Student
+                </button>
+            </form>
+        </main>
+    </div>
+</body>
+</html>
