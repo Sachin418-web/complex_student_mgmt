@@ -44,7 +44,7 @@
                     <a href="Report" class="hover:text-school-green transition duration-200">PERFORMANCE REPORT</a>
                     <a href="Top3" class="hover:text-school-green transition duration-200">TOP 3 STUDENTS</a>
                     <a href="Delete" class="hover:text-school-green transition duration-200">DELETE DETAILS</a>
-                    <a href="welcome" class="hover:text-school-green transition duration-200">EXIT</a>
+                    <a href="exit" class="hover:text-school-green transition duration-200">EXIT</a>
                 </div>
             </nav>
         </header>
@@ -79,7 +79,7 @@
         <option disabled selected>Choose Course</option>
 
         <% courses.forEach(c => { %>
-            <option value="<%= c.id %>"><%= c.courseid %></option>
+            <option value="<%= c.courseid %>"><%= c.courseid %></option>
         <% }) %>
 
     </select>
@@ -94,12 +94,25 @@
         <option disabled selected>Select Subject</option>
 
         <% subjects.forEach(sub => { %>
-            <option value="<%= sub.id %>"><%= sub.subjectid %></option>
+            <option value="<%= sub.subjectid %>"><%= sub.subjectid %></option>
         <% }) %>
 
     </select>
 </div>
 
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <label class="block text-sm font-medium text-gray-300 mb-1">Terms And Unit</label>
+    <select name="term" required
+        class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg text-white">
+
+        <option disabled selected>Select Term And Units</option>
+            <option>Term 1</option>
+            <option>Term 2</option>
+            <option>Units 1</option>
+            <option>Units 2</option>
+            <option>Units 3</option>
+    </select>
+</div>
 
                  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                      <label for="course" class="block text-sm font-medium text-gray-300 mb-1">

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+ <html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS - Top 3 Students</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'school-blue': '#1e40af',
+                        'school-green': '#10b981',
+                        'accent-yellow': '#facc15',
+                    },
+                    backgroundImage: {
+                        'school-bg': "url('https://images.unsplash.com/photo-1541339907198-e087566d3a68?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .bg-school-cover {
+            background-image: theme('backgroundImage.school-bg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="bg-school-cover min-h-screen">
+    <div class="min-h-screen bg-gray-900 bg-opacity-85 backdrop-blur-sm p-4 sm:p-8">
+        <header class="mb-8 border-b border-school-green pb-4">
+            <nav class="flex flex-wrap items-center justify-between mx-auto max-w-7xl">
+                <h1 class="text-3xl font-extrabold text-white tracking-wider">
+                    STUDENT MANAGEMENT SYSTEM
+                </h1>
+                <div class="mt-4 sm:mt-0 space-x-4 text-sm font-semibold text-gray-300">
+                    <a href="Add" class="text-school-green transition duration-200 border-b-2 border-school-green">ADD</a>
+                    <a href="view" class="hover:text-school-green transition duration-200">VIEW ALL</a>
+                    <a href="EnterMarks" class="hover:text-school-green transition duration-200">MARKS</a>
+                    <a href="Report" class="hover:text-school-green transition duration-200">PERFORMANCE REPORT</a>
+                    <a href="Top3" class="hover:text-school-green transition duration-200">TOP 3 STUDENTS</a>
+                    <a href="Delete" class="hover:text-school-green transition duration-200">DELETE DETAILS</a>
+                    <a href="exit" class="hover:text-school-green transition duration-200">EXIT</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="max-w-4xl mx-auto p-6 bg-white bg-opacity-10 rounded-xl shadow-2xl border border-school-blue/50">
+            <h2 class="text-2xl font-bold text-white mb-6 border-b border-gray-500 pb-3">5. Top 3 Students (Based on Average Marks)</h2>
+
+      <div class="space-y-4">
+
+    <% const medal = ["🥇","🥈","🥉"]; %>
+
+    <% top3.forEach((student, index) => { %>
+        <div class="p-4 <%= index === 0 ? 'bg-accent-yellow/80' : index === 1 ? 'bg-gray-200' : 'bg-red-100' %> rounded-lg shadow-lg flex items-center justify-between transition duration-300 hover:scale-[1.02]">
+            <div class="flex items-center space-x-4">
+                <span class="text-4xl font-extrabold text-gray-900"><%= medal[index] %></span>
+                <div>
+                    <p class="text-lg font-bold text-gray-900"><%= index + 1 %>. <%= student.name %></p>
+                    <p class="text-sm text-gray-700">Student ID: <%= student.id %></p>
+                    <p class="text-sm text-gray-800 font-semibold">Average Score: <%= student.average_marks %></p>
+                </div>
+            </div>
+            <span class="text-2xl font-bold text-gray-900"><%= student.average_marks %></span>
+        </div>
+    <% }) %>
+
+    <div class="pt-4 text-center text-gray-400 text-sm">
+        Ranking based on latest semester marks.
+    </div>
+</div>
+
+        </main>
+    </div>
+</body>
+</html>

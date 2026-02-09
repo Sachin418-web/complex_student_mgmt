@@ -48,7 +48,7 @@
                     <a href="Report" class="hover:text-school-green transition">PERFORMANCE REPORT</a>
                     <a href="Top3" class="hover:text-school-green transition">TOP 3 STUDENTS</a>
                     <a href="Delete" class="hover:text-school-green transition">DELETE DETAILS</a>
-                    <a href="welcome" class="hover:text-school-green transition">EXIT</a>
+                    <a href="exit" class="hover:text-school-green transition">EXIT</a>
                 </div>
             </nav>
         </header>
@@ -67,6 +67,8 @@
                             <th class="px-6 py-3 text-left text-xs font-medium text-accent-yellow uppercase">Address</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-accent-yellow uppercase">Phone NO.</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-accent-yellow uppercase">Email-ID</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-accent-yellow uppercase">Images</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-accent-yellow uppercase">Courses</th>
                         </tr>
                     </thead>
 
@@ -75,9 +77,12 @@
                         <tr class="bg-gray-800/50 hover:bg-gray-800/80 transition duration-150">
                             <td class="px-6 py-4 font-mono"><%= student.id %></td>
                             <td class="px-6 py-4"><%= student.name %></td>
-                            <td class="px-6 py-4"><%= student.Address %></td>
-                            <td class="px-6 py-4"><%= student.Phone %></td>
-                            <td class="px-6 py-4"><%= student.Email %></td>
+                            <td class="px-6 py-4"><%= student.address %></td>
+                            <td class="px-6 py-4"><%= student.phone %></td>
+                            <td class="px-6 py-4"><%= student.email %></td>
+                            <td class="px-6 py-4"><%= student.images %></td>
+                            <td class="px-6 py-4"><%= student.courses %></td>
+
                                 <span class="px-2 inline-flex text-xs font-semibold rounded-full 
                                     <%= student.status === 'Active' ? 'bg-school-green/30 text-school-green' : 'bg-red-300/30 text-red-400' %>">
                                     <%= student.status %>

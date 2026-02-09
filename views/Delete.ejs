@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+ <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,13 +38,13 @@
                     STUDENT MANAGEMENT SYSTEM
                 </h1>
                 <div class="mt-4 sm:mt-0 space-x-4 text-sm font-semibold text-gray-300">
-                      <a href="Add.html" class="text-school-green transition duration-200 border-b-2 border-school-green">ADD</a>
-                    <a href="view.html" class="hover:text-school-green transition duration-200">VIEW ALL</a>
-                    <a href="EnterMarks.html" class="hover:text-school-green transition duration-200">MARKS</a>
-                    <a href="Report.html" class="hover:text-school-green transition duration-200">PERFORMANCE REPORT</a>
-                    <a href="Top3.html" class="hover:text-school-green transition duration-200">TOP 3 STUDENTS</a>
-                    <a href="Delete.html" class="hover:text-school-green transition duration-200">DELETE DETAILS</a>
-                    <a href="welcome.html" class="hover:text-school-green transition duration-200">EXIT</a>
+                      <a href="Add" class="text-school-green transition duration-200 border-b-2 border-school-green">ADD</a>
+                    <a href="view" class="hover:text-school-green transition duration-200">VIEW ALL</a>
+                    <a href="EnterMarks" class="hover:text-school-green transition duration-200">MARKS</a>
+                    <a href="Report" class="hover:text-school-green transition duration-200">PERFORMANCE REPORT</a>
+                    <a href="Top3" class="hover:text-school-green transition duration-200">TOP 3 STUDENTS</a>
+                    <a href="Delete" class="hover:text-school-green transition duration-200">DELETE DETAILS</a>
+                    <a href="/exit" class="hover:text-school-green transition duration-200">EXIT</a>
                 </div>
             </nav>
         </header>
@@ -57,17 +57,22 @@
                 <p class="text-gray-300 text-sm">Deleting a student record is irreversible and will remove all associated marks and performance data from the system.</p>
             </div>
 
-            <form action="#" method="POST" class="space-y-6">
+            <form action="/delete" method="POST" class="space-y-6">
 
                 <div>
-                    <label for="delete_student_id" class="block text-sm font-medium text-gray-300 mb-1">Select Student to Delete (Use Roll No. for confirmation)</label>
-                    <select id="delete_student_id" name="delete_student_id" required
-                        class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-red-500 focus:border-red-500 transition duration-150 appearance-none">
-                        <option value="" disabled selected class="bg-gray-700">Choose Student Roll No.</option>
-                        <option value="1001" class="bg-gray-700">1001 - Aarav Sharma</option>
-                        <option value="1002" class="bg-gray-700">1002 - Priya Verma</option>
-                    </select>
-                </div>
+                    <form action="/delete" method="POST">   
+                    <label for="delete_student_id" class="block text-sm font-medium text-gray-300 mb-1">
+    Select Student to Delete (Use Roll No. for confirmation)
+</label>
+
+<select id="delete_student_id" name="deleteid" required
+    class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-red-500 focus:border-red-500 transition duration-150 appearance-none">
+    <option value="" disabled selected class="bg-gray-700">Choose Student Roll No.</option>
+    <% deleteStudent.forEach(st => { %>
+        <option value="<%= st.id %>" class="bg-gray-700"><%= st.id %> - <%= st.name %></option>
+    <% }) %>
+</select>
+
                 
                 <div class="flex items-center">
                     <input id="confirm_delete" name="confirm_delete" type="checkbox" required
@@ -85,5 +90,6 @@
             </form>
         </main>
     </div>
+    </form>
 </body>
 </html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Marksheet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    @media print {
+      .no-print { display: none; }
+      body { background: white; }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-200 py-4">
+
+<!-- PRINT BUTTON -->
+<div class="text-center mb-4 no-print">
+  <button onclick="window.print()"
+    class="bg-blue-600 text-white px-4 py-2 rounded">
+    🖨️ Print Marksheet
+  </button>
+</div>
+
+<div class="bg-white w-[210mm] min-h-[297mm] mx-auto p-6 text-sm">
+
+  <!-- HEADER -->
+  <div class="text-center border-b pb-2">
+    <h1 class="text-xl font-bold uppercase">University of Rajasthan</h1>
+    <p class="text-xs">B.Com PART-I Examination</p>
+  </div>
+
+  <!-- STUDENT INFO -->
+  <div class="grid grid-cols-3 gap-4 mt-4 text-xs">
+    <div class="col-span-2 space-y-1">
+      <p><b>Roll No:</b> <%= student.roll_no %></p>
+      <p><b>Name:</b> <%= student.name %></p>
+      <p><b>Father's Name:</b> <%= student.father %></p>
+      <p><b>Mother's Name:</b> <%= student.mother %></p>
+      <p><b>College:</b> <%= student.college %></p>
+    </div>
+
+    <div class="space-y-1">
+      <p><b>Enrollment:</b> <%= student.enrollment %></p>
+      <p><b>Category:</b> <%= student.category %></p>
+      <p><b>Medium:</b> <%= student.medium %></p>
+
+      <div class="border w-24 h-28 flex items-center justify-center mt-2">
+        Photo
+      </div>
+    </div>
+  </div>
+
+  <!-- MARKS TABLE -->
+  <table class="w-full border mt-6 text-xs">
+    <thead>
+      <tr>
+        <th class="border p-1">Subjects</th>
+        <th class="border">Max</th>
+        <th class="border">Min</th>
+        <th class="border">I</th>
+        <th class="border">II</th>
+        <th class="border">Total</th>
+        <th class="border">Remark</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% let grandTotal = 0; %>
+      <% marks.forEach(m => { grandTotal += m.total; %>
+      <tr>
+        <td class="border p-1">
+          I - <%= m.subject1 %><br>
+          II - <%= m.subject2 %>
+        </td>
+        <td class="border text-center"><%= m.max %></td>
+        <td class="border text-center"><%= m.min %></td>
+        <td class="border text-center"><%= m.paper1 %></td>
+        <td class="border text-center"><%= m.paper2 %></td>
+        <td class="border text-center"><%= m.total %></td>
+        <td class="border text-center"><%= m.remark %></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <!-- RESULT -->
+  <div class="mt-6 flex justify-between text-xs">
+    <div>
+      <p><b>Total Marks:</b> <%= grandTotal %></p>
+      <p><b>Grand Total:</b> <%= grandTotal %> / 600</p>
+    </div>
+
+    <div class="text-right font-bold">
+      ELIGIBLE FOR PART-II
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="mt-10 flex justify-between text-xs">
+    <p>Result Declared: 31/05/2023</p>
+    <p>Controller of Examinations</p>
+  </div>
+
+</div>
+</body>
+</html>
